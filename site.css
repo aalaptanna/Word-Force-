@@ -432,3 +432,11 @@ a.ix:hover{color:var(--soft)}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
 .posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 @media (max-width:560px){.posts{grid-template-columns:1fr 1fr}.posts img:last-child{display:none}}
+/* six projects, three to a row */
+.mini-item,.mini-item:nth-child(-n+2){grid-column:span 2}
+.mini-item:nth-child(-n+2) .mini-media{aspect-ratio:4/3}
+@media (max-width:900px){.mini-item,.mini-item:nth-child(-n+2){grid-column:span 1}}
+.player .player-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.player::before{z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.8) 40%,rgba(0,0,0,.25) 100%)}
+.player>*:not(.player-bg){z-index:2}
+.player.playing::before{display:none}
