@@ -71,9 +71,9 @@
   }
 
   // reel
-  var reel = document.querySelector('.reel');
+  var reel = document.querySelector('.stage-x');
   if (reel) {
-    var slides = reel.querySelectorAll('.slide'), caps = reel.querySelectorAll('.reel-cap a'), bars = reel.querySelectorAll('.reel-bars button');
+    var slides = reel.querySelectorAll('.slide'), caps = reel.querySelectorAll('.now a'), bars = reel.querySelectorAll('.bars button');
     if (slides.length > 1) {
       var r = rotate(reel, [slides, caps, bars], 6500);
       for (var b = 0; b < bars.length; b++) (function (j) { bars[j].addEventListener('click', function () { r.choose(j); }); })(b);
@@ -157,7 +157,7 @@
 
   // blocks ease up into place as they enter the screen
   if (!reduce && 'IntersectionObserver' in window) {
-    var secs = document.querySelectorAll('.case, .mini-item, .pair, .card, .roll-row, .prose > section, .side, .stage, .feature, .bio, .player, .poster');
+    var secs = document.querySelectorAll('.tile, .svc-row, .side, .founder, .case, .mini-item, .pair, .card, .roll-row, .prose > section, .side, .stage, .feature, .bio, .player, .poster');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -6% 0px' });
