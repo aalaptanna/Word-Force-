@@ -1,723 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Word Force — Communication Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-:root{
-  --f:'Inter',system-ui,sans-serif;
-  --ink:#0a0a09;
-  --mid:#888;
-  --dim:#bbb;
-  --off:#f7f7f5;
-  --line:rgba(10,10,9,.07);
-}
-body{
-  font-family:var(--f);
-  background:#fff;
-  color:var(--ink);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-img{display:block}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  height:60px;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 3rem;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid transparent;
-  transition:border-color .3s;
-}
-nav.on{border-color:var(--line)}
-.nwm{font-size:15px;font-weight:300;letter-spacing:-.02em;color:var(--ink)}
-.nwm b{font-weight:700;color:var(--ink)}
-.ncta{
-  font-size:13px;font-weight:600;
-  color:#fff;background:var(--ink);
-  padding:.46rem 1.2rem;border-radius:8px;
-  transition:opacity .18s,transform .15s;
-}
-.ncta:hover{opacity:.75;transform:translateY(-1px)}
-
-/* HERO */
-.hero{
-  min-height:100svh;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  padding:60px 2rem 5rem;
-  border-bottom:1px solid var(--line);
-}
-.hkicker{
-  font-size:11px;font-weight:500;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--dim);
-  margin-bottom:3rem;
-  opacity:0;animation:up .4s .02s ease forwards;
-}
-.htitle{margin-bottom:2.5rem;line-height:.88;letter-spacing:-.055em}
-.hrow{display:block;padding-bottom:.1em;margin-bottom:-.1em}
-.hrow span{display:block;clip-path:inset(0 100% 0 0);opacity:0}
-.hw{font-size:clamp(4rem,11vw,11rem);font-weight:700;color:var(--ink)}
-.hw span{animation:reveal .7s .06s cubic-bezier(.77,0,.18,1) forwards}
-.hf{font-size:clamp(3.25rem,9vw,9rem);font-weight:200;color:var(--dim)}
-.hf span{animation:reveal .7s .2s cubic-bezier(.77,0,.18,1) forwards}
-@keyframes reveal{0%{clip-path:inset(0 100% 0 0);opacity:1}100%{clip-path:inset(0 0% 0 0);opacity:1}}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.04);opacity:.3}}
-
-.hsub{
-  font-size:18px;font-weight:300;line-height:1.75;
-  color:var(--mid);max-width:32ch;margin:0 auto 1.25rem;
-  opacity:0;animation:up .5s .32s ease forwards;
-}
-.hsub-small{
-  font-size:13px;font-weight:400;letter-spacing:.04em;
-  color:var(--dim);margin:0 auto 3rem;
-  opacity:0;animation:up .5s .85s ease forwards;
-  text-align:center;
-}
-  display:inline-flex;align-items:center;gap:.55rem;
-  font-size:16px;font-weight:600;color:var(--ink);
-  background:#fff;
-  border:1px solid rgba(10,10,9,.14);border-bottom-color:rgba(10,10,9,.22);
-  padding:.9rem 2.4rem;border-radius:980px;
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(10,10,9,.05),0 4px 14px rgba(10,10,9,.06);
-  opacity:0;animation:up .5s 1s ease forwards;
-  transition:box-shadow .22s,transform .22s;
-}
-.hcta:hover{
-  box-shadow:inset 0 1px 0 #fff,0 2px 12px rgba(10,10,9,.1),0 14px 36px rgba(10,10,9,.09);
-  transform:translateY(-2px);
-}
-
-/* TICKER */
-.ticker{
-  overflow:hidden;border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);padding:.65rem 0;background:#f2f7f3;
-}
-.ttrack{display:flex;animation:mq 55s linear infinite;white-space:nowrap}
-.ti{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 2.25rem;border-right:1px solid var(--line);flex-shrink:0}
-.ti.bold{color:#0a1a0f;font-weight:700}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* MANIFESTO */
-
-/* STATEMENT */
-
-
-/* MANIFESTO */
-.manifesto{
-  background:#0a1a0f;
-  padding:9rem 3rem;
-  border-bottom:1px solid rgba(255,255,255,.06);
-  text-align:center;
-  position:relative;overflow:hidden;
-}
-.m-wm{
-  position:absolute;
-  font-size:40vw;font-weight:900;letter-spacing:-.08em;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(255,255,255,.04);
-  top:50%;left:50%;transform:translate(-50%,-52%);
-  pointer-events:none;user-select:none;white-space:nowrap;
-  opacity:0;transition:opacity 1.2s .3s ease;
-}
-.manifesto.in .m-wm{opacity:1}
-.m-inner{position:relative;z-index:1}
-.m-label{
-  font-size:10px;font-weight:600;letter-spacing:.22em;
-  text-transform:uppercase;color:rgba(255,255,255,.22);
-  display:block;margin-bottom:2.5rem;
-}
-.m-hed{
-  font-size:clamp(2rem,3.5vw,3.5rem);
-  font-weight:800;letter-spacing:-.04em;line-height:1.08;
-  color:#fff;margin:0 auto 2rem;
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.28em;
-}
-.m-word{
-  display:inline-block;
-  opacity:0;transform:translateY(16px);
-  transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1);
-}
-.m-word.vis{opacity:1;transform:none}
-.m-sub{
-  font-size:17px;font-weight:300;line-height:1.8;
-  color:rgba(255,255,255,.35);max-width:38ch;margin:0 auto;
-}
-.m-sub span{display:block}
-
-/* SYMBOLS — pure CSS, no SVG */
-.sym{
-  width:40px;height:40px;
-  margin:0 auto 2.5rem;
-  position:relative;display:flex;align-items:center;justify-content:center;
-}
-.sym::before,.sym::after{content:'';position:absolute;background:var(--ink)}
-/* Two crossing lines forming a plus — the mark of craft */
-.sym::before{width:1.5px;height:100%;left:50%;transform:translateX(-50%)}
-.sym::after{height:1.5px;width:100%;top:50%;transform:translateY(-50%)}
-.sym-corner{
-  position:absolute;width:10px;height:10px;
-  border-color:var(--ink);border-style:solid;border-width:0;
-}
-.sym-corner.tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
-.sym-corner.tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
-.sym-corner.bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
-.sym-corner.br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
-
-.sym-dark{
-  width:40px;height:40px;
-  margin:0 auto 2.5rem;
-  position:relative;display:flex;align-items:center;justify-content:center;
-}
-.sym-dark::before,.sym-dark::after{content:'';position:absolute;background:rgba(255,255,255,.3)}
-.sym-dark::before{width:1.5px;height:100%;left:50%;transform:translateX(-50%)}
-.sym-dark::after{height:1.5px;width:100%;top:50%;transform:translateY(-50%)}
-.sym-dark-corner{
-  position:absolute;width:10px;height:10px;
-  border-color:rgba(255,255,255,.3);border-style:solid;border-width:0;
-}
-.sym-dark-corner.tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
-.sym-dark-corner.tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
-.sym-dark-corner.bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
-.sym-dark-corner.br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
-.beliefs{padding:10rem 3rem;border-bottom:1px solid var(--line)}
-.slabel{
-  font-size:10px;font-weight:600;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--dim);
-  display:block;margin-bottom:5rem;text-align:center;
-}
-.blist{border-top:1px solid var(--line);max-width:720px;margin:0 auto}
-.brow{
-  border-bottom:1px solid var(--line);
-  padding:4rem 0;
-  display:grid;grid-template-columns:4rem 1fr;gap:3rem;
-  align-items:start;cursor:default;
-  transition:padding-left .22s ease,background .25s ease;
-  position:relative;overflow:hidden;
-}
-.brow:last-child{border-bottom:none}
-.brow::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
-  background:#0a1a0f;transform:scaleY(0);transform-origin:bottom;
-  transition:transform .4s cubic-bezier(.16,1,.3,1);
-}
-.brow:hover::before{transform:scaleY(1);transform-origin:top}
-.brow:hover{padding-left:.5rem;background:rgba(242,247,243,.8)}
-.brow:nth-child(1):hover{background:rgba(242,247,243,.8)}
-.brow:nth-child(2):hover{background:rgba(235,255,242,.65)}
-.brow:nth-child(3):hover{background:rgba(248,235,255,.65)}
-.brow:nth-child(4):hover{background:rgba(255,249,235,.65)}
-.bn{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--dim);padding-top:.45rem}
-.bt{
-  font-size:clamp(1rem,1.5vw,1.3rem);
-  font-weight:600;letter-spacing:-.03em;line-height:1.35;color:var(--ink);
-}
-
-
-  .snm{font-size:1.05rem}
-  .sds{font-size:12.5px}
-
-  /* ABOUT */
-.about{padding:6rem 3rem;border-bottom:1px solid var(--line)}
-.about-wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 240px;gap:8rem;align-items:center}
-.apre{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:2.5rem}
-.aname{font-size:clamp(3rem,6vw,6rem);font-weight:900;letter-spacing:-.055em;line-height:.88;margin-bottom:3rem}
-.an1{display:block;color:var(--ink);font-weight:700}
-.an2{display:block;color:var(--dim);font-weight:200}
-.arule{height:1px;background:var(--line);margin-bottom:2rem}
-.abio{font-size:16px;font-weight:300;line-height:1.9;color:var(--mid)}
-.asocial{display:flex;gap:.75rem;margin-top:1.75rem}
-.asocial-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--mid);border:1px solid var(--line);border-radius:8px;transition:color .15s,border-color .15s}
-.asocial-link:hover{color:var(--ink);border-color:var(--dim)}
-.aimg-col{position:relative}
-.aimg{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:12px;filter:grayscale(8%);display:block}
-.aframe{position:absolute;top:-12px;left:-12px;right:12px;bottom:12px;border:1.5px solid var(--line);border-radius:12px;z-index:-1}
-
-/* CONTACT */
-  .contact{padding:4.5rem 1.25rem}
-  .clabel{margin-bottom:1.75rem}
-  .cemail{font-size:clamp(.95rem,5vw,1.4rem);margin-bottom:3rem}
-  .cfoot{max-width:100%;padding-top:2rem}
-  .cm{align-items:center}
-
-  /* FOOTER */
-  footer{padding:1.5rem 1.25rem;flex-direction:column;gap:.75rem;text-align:center}
-  .flinks{justify-content:center}
-}
-.apre{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:2.5rem}
-.aname{
-  font-size:clamp(2rem,4vw,3.5rem);
-  font-weight:800;letter-spacing:-.045em;line-height:.92;margin-bottom:1.5rem;
-}
-.an1{display:block;color:var(--ink);font-weight:700}
-.an2{display:block;color:var(--dim);font-weight:200}
-.arule{height:1px;background:var(--line);margin-bottom:2rem}
-.ameta{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:1.75rem}
-.abio{font-size:16px;font-weight:300;line-height:1.9;color:var(--mid)}
-.asocial{display:flex;gap:.75rem;margin-top:1.75rem}
-.asocial-link{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:36px;height:36px;
-  color:var(--mid);
-  border:1px solid var(--line);
-  border-radius:8px;
-  transition:color .15s,border-color .15s;
-}
-.asocial-link:hover{color:var(--ink);border-color:var(--dim)}
-.anyc{
-  display:flex;align-items:center;gap:.5rem;margin-top:2rem;
-  font-size:10px;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mid);
-}
-.anyc::before{content:'';width:14px;height:1px;background:currentColor}
-.about-wrap{max-width:860px;margin:0 auto;display:flex;align-items:flex-start;gap:4rem}
-.about{padding:5rem 3rem;border-bottom:1px solid var(--line)}{position:relative}
-.aimg{
-  width:140px;height:180px;object-fit:cover;object-position:center top;border-radius:12px;filter:grayscale(8%);display:block;
-}
-.aframe{
-  position:absolute;top:-12px;left:-12px;right:12px;bottom:12px;
-  border:1.5px solid var(--line);border-radius:12px;z-index:-1;
-}
-/* AUDIENCE */
-.audience{
-  display:grid;grid-template-columns:1fr 1fr;
-  border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
-  height:320px;
-  overflow:hidden;
-  background:#0a1a0f;
-}
-.aud-left{
-  padding:3rem;
-  display:flex;align-items:center;justify-content:center;
-  border-right:1px solid rgba(255,255,255,.08);
-  flex-shrink:0;
-}
-.aud-hed{
-  font-size:clamp(1rem,1.5vw,1.35rem);
-  font-weight:600;letter-spacing:-.02em;
-  color:rgba(255,255,255,.9);
-}
-.aud-right{
-  overflow:hidden;
-  position:relative;
-  height:320px;
-  background:#0a1a0f;
-}
-/* top and bottom fade */
-.aud-right::before,.aud-right::after{
-  content:'';position:absolute;left:0;right:0;height:110px;z-index:2;pointer-events:none;
-}
-.aud-right::before{top:0;background:linear-gradient(to bottom,#0a1a0f 30%,transparent)}
-.aud-right::after{bottom:0;background:linear-gradient(to top,#0a1a0f 30%,transparent)}
-
-.aud-track{
-  display:flex;flex-direction:column;
-  padding:0 3rem;
-  will-change:transform;
-}
-
-.aud-item{
-  font-size:clamp(1.5rem,2.5vw,2.5rem);
-  font-weight:700;letter-spacing:-.04em;
-  line-height:1.5;
-  color:rgba(255,255,255,.15);
-  white-space:nowrap;
-  flex-shrink:0;
-}
-
-
-
-
-@media(max-width:768px){
-  .audience{grid-template-columns:1fr;height:auto}
-  .aud-left{border-right:none;border-bottom:1px solid var(--line);padding:2rem 1.25rem;height:auto;justify-content:flex-start}
-  .aud-right{height:240px}
-  .aud-track{padding:0 1.25rem}
-  .aud-item{font-size:1.5rem}
-}
-
-/* SERVICES */
-.services{padding:8rem 3rem;border-bottom:1px solid var(--line);background:var(--off)}
-.slist{border-top:1px solid var(--line);max-width:900px;margin:0 auto}
-.slist:has(.svc:hover) .svc{opacity:.3;transform:translateY(0)}
-.slist:has(.svc:hover) .svc:hover{opacity:1}
-.svc{
-  border-bottom:1px solid var(--line);
-  padding:2.5rem 0;
-  display:grid;grid-template-columns:3.5rem 1fr;gap:3rem;
-  align-items:start;cursor:default;
-  transition:opacity .4s ease,padding-left .25s ease,background .3s ease;
-  position:relative;
-}
-.svc:last-child{border-bottom:none}
-.svc:hover{padding-left:.5rem}
-.sn{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--dim);padding-top:.4rem}
-.snm{font-size:clamp(1.05rem,1.7vw,1.45rem);font-weight:700;letter-spacing:-.025em;color:var(--ink);transition:color .2s;line-height:1.2}
-.svc:hover .snm{color:#0a1a0f}
-.sds{font-size:13.5px;font-weight:300;line-height:1.8;color:var(--mid);opacity:0;transform:translateY(-6px);margin-top:0;transition:opacity .35s ease,transform .35s ease,margin-top .35s ease;pointer-events:none}
-.svc:hover .sds{opacity:1;transform:translateY(0);margin-top:.6rem;pointer-events:auto}
-.svc:nth-child(1):hover{background:rgba(242,247,243,.8)}
-.svc:nth-child(2):hover{background:rgba(242,247,243,.8)}
-.svc:nth-child(3):hover{background:rgba(242,247,243,.8)}
-.svc:nth-child(4):hover{background:rgba(242,247,243,.8)}
-.svc:nth-child(5):hover{background:rgba(242,247,243,.8)}
-.svc:nth-child(6):hover{background:rgba(242,247,243,.8)}
-
-
-/* CONTACT */
-.contact{padding:10rem 3rem;background:var(--off)}
-.clabel{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:2rem;text-align:center}
-.cemail{
-  display:block;text-align:center;
-  font-size:1.1rem;
-  font-weight:600;letter-spacing:-.01em;line-height:1.5;
-  color:var(--ink);margin-bottom:3rem;
-  transition:opacity .2s;
-  cursor:pointer;
-  text-decoration:none;
-}
-.cemail:hover{opacity:.5}
-.cfoot{
-  display:flex;flex-direction:column;gap:0;padding-top:2.5rem;
-  border-top:1px solid var(--line);
-  max-width:380px;margin:0 auto;text-align:center;
-}
-.cmeta{display:flex;flex-direction:column;gap:1.5rem;align-items:center}
-.cm{display:flex;flex-direction:column;align-items:center;gap:.35rem}
-.ck{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.cv{font-size:14px;font-weight:400;color:var(--ink);position:relative;transition:opacity .15s;text-align:center}
-.cv.cp{cursor:pointer}.cv.cp:hover{opacity:.5}
-.ctip{
-  position:absolute;left:0;bottom:calc(100%+.35rem);
-  font-size:10px;font-weight:600;color:#fff;background:var(--ink);
-  padding:.25rem .6rem;border-radius:4px;white-space:nowrap;
-  pointer-events:none;opacity:0;transform:translateY(2px);
-  transition:opacity .2s,transform .2s;
-}
-.cv.done .ctip{opacity:1;transform:none}
-.cbtn{
-  display:inline-flex;align-items:center;gap:.55rem;
-  font-size:14px;font-weight:600;color:#fff;
-  background:var(--ink);padding:.85rem 2rem;border-radius:8px;
-  box-shadow:0 4px 16px rgba(10,10,9,.12);
-  transition:opacity .18s,transform .18s;
-}
-.cbtn:hover{opacity:.7;transform:translateY(-1px)}
-
-/* FOOTER */
-footer{
-  background:#0a1a0f;
-  padding:2rem 3rem;border-top:1px solid rgba(255,255,255,.06);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:1rem;font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.04em;
-}
-.fwm{font-size:13px;font-weight:300;color:rgba(255,255,255,.45);letter-spacing:-.02em}
-.fwm b{font-weight:700;color:rgba(255,255,255,.9)}
-.flinks{display:flex;gap:1.5rem}
-.flinks a{color:rgba(255,255,255,.25);transition:color .15s}.flinks a:hover{color:rgba(255,255,255,.6)}
-
-/* REVEAL */
-.r{
-  opacity:0;transform:translateY(14px);
-  transition:opacity .6s ease,transform .6s ease;
-}
-.r.in{opacity:1;transform:none}
-
-/* Staggered children */
-.r-stagger > *{
-  opacity:0;transform:translateY(10px);
-  transition:opacity .5s ease,transform .5s ease;
-}
-.r-stagger.in > *:nth-child(1){opacity:1;transform:none;transition-delay:.0s}
-.r-stagger.in > *:nth-child(2){opacity:1;transform:none;transition-delay:.06s}
-.r-stagger.in > *:nth-child(3){opacity:1;transform:none;transition-delay:.12s}
-.r-stagger.in > *:nth-child(4){opacity:1;transform:none;transition-delay:.18s}
-.r-stagger.in > *:nth-child(5){opacity:1;transform:none;transition-delay:.24s}
-.r-stagger.in > *:nth-child(6){opacity:1;transform:none;transition-delay:.30s}
-
-/* Slide from left */
-.r-left{
-  opacity:0;transform:translateX(-24px);
-  transition:opacity .75s ease,transform .75s cubic-bezier(.16,1,.3,1);
-}
-.r-left.in{opacity:1;transform:none}
-
-/* ── HERO ILLUSTRATION ── */
-
-.hero-bg svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-
-/* ── SERVICE ICONS ── */
-.svc-icon{
-  display:flex;align-items:center;justify-content:center;
-  width:36px;height:36px;
-  border:1px solid var(--line);border-radius:8px;
-  flex-shrink:0;
-  opacity:0;transition:opacity .2s,background .2s;
-  margin-top:.2rem;
-}
-.svc:hover .svc-icon{opacity:1;background:var(--off)}
-
-/* ── COLOR DOTS GRID ── */
-</style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Word Force</title>
+<meta name="description" content="Word Force is a narrative and communications studio in New York City for technology companies and cultural institutions.">
+<link rel="canonical" href="https://wordforce.ink/">
+<meta property="og:site_name" content="Word Force"><meta property="og:title" content="Word Force"><meta property="og:description" content="Word Force is a narrative and communications studio in New York City for technology companies and cultural institutions."><meta property="og:type" content="website"><meta property="og:url" content="https://wordforce.ink/"><meta property="og:image" content="https://wordforce.ink/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="head.js"></script>
 </head>
-<body>
+<body><div class="veil" aria-hidden="true"></div>
+<header class="site-head"><div class="wrap"><a class="mark" href="index.html"><b>Word</b> Force</a><nav class="nav" aria-label="Main"><a href="work.html">Work</a><a href="film.html">Film</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Word Force turns what a company has built into a story people repeat.</h1>
+<div class="hero-foot"><p class="lede">A narrative and communications studio in New York City. We work with two kinds of client: technology companies and cultural institutions.</p>
+<div class="actions"><a class="btn" href="work.html">See the work</a><a class="link" href="contact.html">Start a project</a></div></div>
+<div class="reel"><div class="reel-frame"><a class="slide on" href="harit-zaveri.html" aria-label="Harit Zaveri Jewellers"><img src="img/hz-store-surat.jpg" alt="" style="object-position:50% 46%"></a><a class="slide" href="nexerios.html" aria-label="Nexerios"><img src="img/nx-key.jpg" alt=""></a><a class="slide" href="munshi-niwas.html" aria-label="Munshi Niwaas"><img src="img/munshi-panels.jpg" alt="" style="object-position:50% 55%"></a></div><div class="reel-foot"><div class="reel-cap"><a class="on" href="harit-zaveri.html"><b>Harit Zaveri Jewellers</b><span>Positioning and communication for a publicly listed jeweller</span></a><a href="nexerios.html"><b>Nexerios</b><span>Brand, website and pitch deck for AI in EV charging</span></a><a href="munshi-niwas.html"><b>Munshi Niwaas</b><span>A narrative-led museum in the home of K.M. Munshi</span></a></div><div class="reel-bars"><button type="button" class="on" aria-label="Show Harit Zaveri Jewellers"></button><button type="button" aria-label="Show Nexerios"></button><button type="button" aria-label="Show Munshi Niwaas"></button></div></div></div>
+</div></section>
 
-<nav id="nav">
-  <span class="nwm"><b>Word </b>Force</span>
-  <a href="#manifesto" class="ncta">Why We Exist</a>
-</nav>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>What the studio does</h2><a class="link" href="studio.html">About the studio</a></div>
+<div class="stage"><div class="tabs" role="tablist" aria-label="Services"><button type="button" class="tab on" role="tab" aria-selected="true" id="svc-0"><b>Narrative</b><span class="tab-body"><span>We find the one sentence a company can build on, and then write the pages, pitches and decks that follow from it.</span></span></button><button type="button" class="tab" role="tab" aria-selected="false" id="svc-1"><b>Launches</b><span class="tab-body"><span>We plan the weeks around a launch, from the first line the public hears to the film they pass on.</span></span></button><button type="button" class="tab" role="tab" aria-selected="false" id="svc-2"><b>Film</b><span class="tab-body"><span>Films, product demos and series are written, directed and edited in house by a director whose shorts have won at Busan.</span></span></button><button type="button" class="tab" role="tab" aria-selected="false" id="svc-3"><b>Everyday communication</b><span class="tab-body"><span>Posts, emails, decks and printed pieces, written week after week so the company keeps sounding like itself.</span></span></button></div>
+<div class="screen">
+<div class="scene s-doc on"><img src="img/nx-story.jpg" alt="The Nexerios brand story, set as a single page"><span class="cap">The Nexerios brand story</span></div>
+<div class="scene s-poster"><img class="bg" src="img/kadak-mitthi-s3.jpg" alt=""><img class="fg" src="img/kadak-mitthi-s3.jpg" alt="Poster for Kadak Mitthi, season three"><span class="cap">Kadak Mitthi, season three, on OHO Gujarati</span></div>
+<div class="scene s-poster"><img class="bg" src="img/dubki-poster.jpg" alt=""><img class="fg" src="img/dubki-poster.jpg" alt="Poster for the short film Dubki"><span class="cap">Dubki, Best Short Film at the Busan Kids &amp; Youth Film Festival</span></div>
+<div class="scene s-mosaic"><img src="img/hz-ring.jpg" alt=""><img src="img/hz-heart.jpg" alt=""><img src="img/hz-cluster.jpg" alt=""><img src="img/hz-bands.jpg" alt=""><span class="cap">Harit Zaveri Jewellers</span></div>
+</div></div>
+</div></section>
 
-<!-- HERO -->
-<section class="hero">
-  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden" aria-hidden="true">
-    <div style="width:480px;height:480px;border-radius:50%;border:1px solid rgba(0,0,0,.06);animation:pulse 6s ease-in-out infinite"></div>
-  </div>
-
-  <p class="hkicker"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#0a1a0f;margin-right:.5rem;vertical-align:middle;animation:blink 3s ease-in-out infinite"></span>Communication Studio</p>
-  <div class="htitle">
-    <div class="hrow hw"><span>WORD</span></div>
-    <div class="hrow hf"><span>FORCE</span></div>
-  </div>
-  <p class="hsub">A multidisciplinary communication studio that integrates technology into modern culture through <span class="anim-phrase">clear, human words.</span></p>
-  <p class="hsub-small">Based in New York City. Working globally.</p>
-  <a href="#services" class="hcta" id="hero-cta">
-    Services
-    <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h12M8 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</section>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ttrack">
-    <span class="ti bold">Word Force</span><span class="ti">Narrative Design</span><span class="ti">Thesis Development</span><span class="ti">Product Storytelling</span><span class="ti">Cultural Imprint</span><span class="ti">Launch Campaigns</span><span class="ti">Everyday Comms</span>
-    <span class="ti bold">Word Force</span><span class="ti">Narrative Design</span><span class="ti">Thesis Development</span><span class="ti">Product Storytelling</span><span class="ti">Cultural Imprint</span><span class="ti">Launch Campaigns</span><span class="ti">Everyday Comms</span>
-  </div>
+<section class="section tight"><div class="wrap">
+<div class="section-head"><h2>Built for technology and culture</h2></div>
+<div class="duo">
+<div class="side"><h3>Technology</h3>
+<p>For companies whose product has moved faster than their words. We give founders language that investors, buyers and the press can repeat.</p>
+<p class="meta">Technical founders, startups raising or launching, AI companies</p>
+<div class="proof"><a href="nexerios.html">Nexerios</a><a href="deloitte.html">Deloitte</a><a href="oho-gujarati.html">OHO Gujarati</a></div></div>
+<div class="side"><h3>Culture</h3>
+<p>For houses, stages and institutions with an audience to keep. We help a heritage speak in the present tense.</p>
+<p class="meta">Heritage and consumer brands, museums and festivals, artists and live shows</p>
+<div class="proof"><a href="harit-zaveri.html">Harit Zaveri Jewellers</a><a href="munshi-niwas.html">Munshi Niwaas</a><a href="film.html">The General Fun Game Show</a></div></div>
 </div>
+</div></section>
 
-<!-- MANIFESTO -->
-<section class="manifesto" id="manifesto">
-  <div class="m-inner r">
-    <div style="margin:0 auto 2.5rem;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(100,200,120,.4);box-shadow:0 0 0 1px rgba(100,200,120,.08)">
-      <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
-        <rect x="1" y="1" width="20" height="14" rx="3" stroke="rgba(255,255,255,.5)" stroke-width="1.3" fill="none"/>
-        <line x1="4" y1="5" x2="7" y2="5" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="9.5" y1="5" x2="12.5" y2="5" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="15" y1="5" x2="18" y2="5" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="4" y1="9" x2="7" y2="9" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="9.5" y1="9" x2="12.5" y2="9" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="15" y1="9" x2="18" y2="9" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>
-        <rect x="7" y="12" width="8" height="1.5" rx=".75" fill="rgba(255,255,255,.35)"/>
-      </svg>
-    </div>
-    <span class="m-label">Why we exist</span>
-    <h2 class="m-hed">
-      <span class="m-word">The</span>
-      <span class="m-word">story</span>
-      <span class="m-word">is</span>
-      <span class="m-word">always</span>
-      <span class="m-word">being</span>
-      <span class="m-word">written.</span>
-    </h2>
-    <p class="m-sub"><span>The best companies author their story.</span><span>We are the studio that writes it with them.</span></p>
-  </div>
-</section>
+<section class="section tight"><div class="wrap">
+<div class="section-head"><h2>Selected work</h2><a class="link" href="work.html">All work</a></div>
+<div class="cases">
+<a class="case" href="harit-zaveri.html"><div class="case-media"><img src="img/hz-store.jpg" alt="" loading="lazy" style="object-position:50% 8%"></div><div class="case-text"><h3>Harit Zaveri Jewellers</h3><p>Overall positioning and communication for the retail brand of RBZ Jewellers Ltd, a publicly listed company.</p><span class="meta">Culture, 2026 to present</span><span class="more">View the case</span></div></a>
+<a class="case" href="nexerios.html"><div class="case-media"><img src="img/nx-key.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="case-text"><h3>Nexerios</h3><p>Brand strategy, identity, website and pitch deck for a startup building AI for electric vehicle charging.</p><span class="meta">Technology, 2025</span><span class="more">View the case</span></div></a>
+<a class="case" href="munshi-niwas.html"><div class="case-media"><img src="img/munshi-panels.jpg" alt="" loading="lazy" style="object-position:50% 55%"></div><div class="case-text"><h3>Munshi Niwaas</h3><p>A narrative-led museum in the Bharuch home of the writer K.M. Munshi, proposed with Bharatiya Vidya Bhavan.</p><span class="meta">Culture, 2026</span><span class="more">View the case</span></div></a>
+</div>
+</div></section>
+<section class="section tight"><div class="wrap">
+<div class="section-head"><h2>Before and after</h2><p>Proposals for companies we would like to work with, built to the standard of the finished thing.</p></div>
+<div class="pairs">
+<div class="pair"><div class="compare" style="--p:50%"><img src="img/envoy-after.jpg" alt="The proposed Envoy homepage" loading="lazy"><img class="compare-top" src="img/envoy-before.jpg" alt="The Envoy homepage today" loading="lazy"><span class="compare-tag left">Before</span><span class="compare-tag right">After</span><input type="range" min="0" max="100" value="50" aria-label="Slide between the Envoy homepage today and the proposal"></div><a class="pair-text" href="envoy.html"><h3>Envoy</h3><span>A proposed homepage for a workplace security platform</span><span class="more">See the proposal</span></a></div>
+<div class="pair"><div class="compare" style="--p:50%"><img src="img/nexaura-after.jpg" alt="The proposed Nexaura Hospitality homepage" loading="lazy"><img class="compare-top" src="img/nexaura-before.jpg" alt="The Nexaura Hospitality homepage today" loading="lazy"><span class="compare-tag left">Before</span><span class="compare-tag right">After</span><input type="range" min="0" max="100" value="50" aria-label="Slide between the Nexaura Hospitality homepage today and the proposal"></div><a class="pair-text" href="nexaura.html"><h3>Nexaura Hospitality</h3><span>A website audit and proposed rebuild for a hotel furniture maker</span><span class="more">See the proposal</span></a></div>
+</div>
+</div></section>
+<section class="section tight"><div class="wrap">
+<div class="section-head"><h2>More work</h2><a class="link" href="work.html">All projects</a></div>
+<div class="mini">
+<a class="mini-item" href="harit-zaveri.html#instagram"><div class="mini-media"><img src="img/hz-feed.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><h3>Harit Zaveri on Instagram</h3><span>Social media for two accounts with about 345,000 followers</span></a>
+<a class="mini-item" href="swarmay.html"><div class="mini-media"><img src="img/sw-miniature.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><h3>Swarmay</h3><span>Identity and communication design for a classical music platform</span></a>
+<a class="mini-item" href="mrda-school.html"><div class="mini-media"><img src="img/mrda-lp.jpg" alt="" loading="lazy" style="object-position:8% 50%"></div><h3>MRDA School</h3><span>Instagram, reels and admissions campaigns</span></a>
+<a class="mini-item" href="nexerios.html#identity"><div class="mini-media"><img src="img/nx-site.jpg" alt="" loading="lazy" style="object-position:50% 40%"></div><h3>Nexerios</h3><span>Brand identity, website and brand story</span></a>
+<a class="mini-item" href="remneuro.html"><div class="mini-media"><img src="img/rn-live.jpg" alt="" loading="lazy" style="object-position:50% 0%"></div><h3>RemNeuro</h3><span>Positioning, brand and website for senior care</span></a>
+</div>
+</div></section>
 
-
-<!-- BELIEFS -->
-<section class="beliefs" id="beliefs">
-  <span class="slabel r">What we believe to be true.</span>
-  <div class="blist r-stagger">
-    <div class="brow"><span class="bn">01</span><p class="bt">A word is the smallest unit a company, a product, or a culture is built on.</p></div>
-    <div class="brow"><span class="bn">02</span><p class="bt">Language is the foundation technology stands on when it meets the people it was built for.</p></div>
-    <div class="brow"><span class="bn">03</span><p class="bt">Tone is empathy made legible. A point of view held with discipline across every surface.</p></div>
-    <div class="brow"><span class="bn">04</span><p class="bt">Truth is a craft. Kindness is how it travels from one person to the next.</p></div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services" id="services">
-  <span class="slabel r">Services</span>
-  <div class="slist r-stagger">
-    <div class="svc r"><span class="sn">01</span><div><div class="snm">Narrative Design</div><p class="sds">The core story a company is built on, designed to hold across every room, round, and chapter ahead.</p></div></div>
-    <div class="svc r"><span class="sn">02</span><div><div class="snm">Investor Narrative</div><p class="sds">The story a company tells when everything is on the line. Built to hold up in the room, on the deck, and in the memory of the people writing the check.</p></div></div>
-    <div class="svc r"><span class="sn">03</span><div><div class="snm">Product Storytelling</div><p class="sds">The language a product uses to explain itself to the world it is entering and the people it was built for.</p></div></div>
-    <div class="svc r"><span class="sn">04</span><div><div class="snm">Launch Campaigns</div><p class="sds">The story, sequence, and human sentences around every moment a product steps into public view.</p></div></div>
-    <div class="svc r"><span class="sn">05</span><div><div class="snm">Everyday Comms</div><p class="sds">The quiet, consistent work of sounding like yourself across every email, post, update, and interview.</p></div></div>
-    <div class="svc r"><span class="sn">06</span><div><div class="snm">Cultural Imprint</div><p class="sds">The work of placing a company inside the conversations that matter, so the market remembers it on purpose.</p></div></div>
-  </div>
-</section>
-
-<!-- AUDIENCE SCROLL -->
-<section class="audience">
-  <div class="aud-left">
-    <p class="aud-hed">Built for</p>
-  </div>
-  <div class="aud-right">
-    <div class="aud-track">
-      <div class="aud-item">Technical Founders</div>
-      <div class="aud-item">Series A Startups</div>
-      <div class="aud-item">AI Companies</div>
-      <div class="aud-item">Venture-backed Teams</div>
-      <div class="aud-item">B2B Startups</div>
-      <div class="aud-item">Product Teams</div>
-      <div class="aud-item">Technical Founders</div>
-      <div class="aud-item">Series A Startups</div>
-      <div class="aud-item">AI Companies</div>
-      <div class="aud-item">Venture-backed Teams</div>
-      <div class="aud-item">B2B Startups</div>
-      <div class="aud-item">Product Teams</div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about r" id="about">
-  <div class="about-wrap">
-    <div>
-      <span class="apre">(Principal Force)</span>
-      <div class="aname">
-        <span class="an1">Aalap</span>
-        <span class="an2">Tanna</span>
-      </div>
-      <div class="arule"></div>
-      <p class="abio">Born to journalist parents, he found his way through theatre, film, and advertising into tech. Over five years he has built content, campaigns, and distribution for companies at every stage of growth. He started Word Force because the best technology still needs the right words.</p>
-      <div class="asocial">
-        <a href="https://www.linkedin.com/in/aalaptanna/" target="_blank" rel="noopener" class="asocial-link" aria-label="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="https://x.com/Aalap_tanna" target="_blank" rel="noopener" class="asocial-link" aria-label="X">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="aimg-col">
-      <img class="aimg" src="https://framerusercontent.com/images/Tju7Xm1wK3DrGzdBUAZH8flx0.jpeg" alt="Aalap Tanna"/>
-      <div class="aframe"></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact r" id="contact">
-  <span class="clabel">Get in touch</span>
-  <a href="mailto:aalap@wordforce.ink?subject=Let's Work Together" class="cemail">aalap@wordforce.ink</a>
-  <div class="cfoot">
-    <div class="cmeta">
-      <div class="cm"><span class="ck">Phone</span><a href="tel:+12243985988" class="cv" style="cursor:pointer">+1 (224) 398-5988</a></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="fwm"><b>Word </b>Force</span>
-  <div class="flinks">
-    <a href="https://www.linkedin.com/in/aalaptanna/" target="_blank" rel="noopener">LinkedIn</a><a href="#">Privacy</a>
-  </div>
-  <span>© 2026 Word Force Advertising LLC</span>
-</footer>
-
-<script>
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('on', scrollY > 40);
-}, { passive: true });
-
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: .07, rootMargin: '0px 0px -24px 0px' });
-document.querySelectorAll('.r,.r-stagger,.r-left').forEach(el => io.observe(el));
-
-
-
-/* Manifesto word animation */
-const mObs = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting) {
-    entries[0].target.classList.add('in');
-    document.querySelectorAll('.m-word').forEach((w, i) => {
-      setTimeout(() => w.classList.add('vis'), i * 100);
-    });
-    mObs.disconnect();
-  }
-}, { threshold: .2 });
-const mEl = document.getElementById('manifesto');
-if (mEl) mObs.observe(mEl);
-
-/* Magnetic */
-function mag(id) {
-  const el = document.getElementById(id); if (!el) return;
-  document.addEventListener('mousemove', e => {
-    const r = el.getBoundingClientRect();
-    const bx = r.left + r.width/2, by = r.top + r.height/2;
-    const d = Math.hypot(e.clientX - bx, e.clientY - by);
-    el.style.transform = d < 120 ? `translate(${(e.clientX-bx)*.2}px,${(e.clientY-by)*.2}px)` : '';
-    if (d > 140) el.style.transform = '';
-  });
-}
-
-
-
-
-
-/* Audience scroll + highlight */
-(function(){
-  const track = document.querySelector('.aud-track');
-  const container = document.querySelector('.aud-right');
-  if(!track || !container) return;
-  const items = track.querySelectorAll('.aud-item');
-  let pos = 0;
-  let frame = 0;
-
-  function highlight(){
-    const ch = container.getBoundingClientRect();
-    const center = ch.top + ch.height / 2;
-    items.forEach(el => {
-      const r = el.getBoundingClientRect();
-      const elCenter = r.top + r.height / 2;
-      const dist = Math.abs(elCenter - center);
-      const maxDist = ch.height / 2;
-      // Smooth 0-1 value based on distance
-      const proximity = Math.max(0, 1 - dist / maxDist);
-      const opacity = 0.12 + proximity * 0.88;
-      el.style.color = 'rgba(255,255,255,' + opacity.toFixed(3) + ')';
-    });
-  }
-
-  function tick(){
-    pos += 0.4;
-    const h = track.scrollHeight / 2;
-    if(h > 0) track.style.transform = 'translateY(-' + (pos % h) + 'px)';
-    frame++;
-    if(frame % 3 === 0) highlight();
-    requestAnimationFrame(tick);
-  }
-
-  requestAnimationFrame(tick);
-})();
-
-mag('hero-cta'); mag('send-btn');
-
-/* Dots grid */
-document.querySelectorAll('.cv.cp').forEach(el => {
-  el.addEventListener('click', () => {
-    navigator.clipboard.writeText(el.dataset.copy).then(() => {
-      el.classList.add('done'); setTimeout(() => el.classList.remove('done'), 2000);
-    });
-  });
-});
-</script>
-</body>
-</html>
+<section class="band section"><div class="wrap">
+<div class="section-head"><h2>Film and campaigns</h2><p>The studio is led by a director, so the story can go all the way to the screen and the stage.</p></div>
+<div class="split">
+<div class="posters"><figure class="poster"><img src="img/dubki-poster.jpg" alt="Poster for Dubki, written and directed by Aalap Tanna" width="1200" height="1728" loading="lazy"></figure><figure class="poster"><img src="img/kadak-mitthi-s3.jpg" alt="Poster for Kadak Mitthi, season three, directed by Aalap Tanna" width="1080" height="1350" loading="lazy"></figure></div>
+<div><div class="roll"><div class="roll-row"><h3>Dubki</h3><span class="role">Short film, director</span><span class="note">Best Short Film at the Busan Kids &amp; Youth Film Festival and screened at more than 20 international festivals.</span></div><div class="roll-row"><h3>The General Fun Game Show</h3><span class="role">Game show, producer</span><span class="note">Zakir Khan joins Kaneez Surka's show in New York, filmed at Fount Studio. <a class="watch" href="https://www.youtube.com/watch?v=YcLy8kNQnvs" target="_blank" rel="noopener">Watch the episode</a></span></div><div class="roll-row"><h3>Kadak Mitthi</h3><span class="role">Web series, director</span><span class="note">Seasons three and four, ten episodes, on ShemarooMe.</span></div><div class="roll-row"><h3>Let's Unlock MYBYK</h3><span class="role">Television commercial, director</span><span class="note">With Manan Desai, for CineMan Productions.</span></div></div>
+<div class="actions" style="margin-top:clamp(24px,3vw,40px)"><a class="link" href="film.html">All film and campaign work</a></div></div>
+</div>
+</div></section>
+<section class="cta"><div class="wrap"><h2>Tell us what you are building.</h2><div class="contact-lines"><a href="mailto:aalap@wordforce.ink">aalap@wordforce.ink</a><a href="tel:+12243985988">+1 (224) 398-5988</a></div></div></section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>© 2026 Word Force Advertising LLC, New York City</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="film.html">Film and campaigns</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/aalaptanna/" target="_blank" rel="noopener">LinkedIn</a></nav></div></footer>
+<script src="site.js"></script>
+</body></html>
