@@ -70,39 +70,46 @@
     };
   }
 
-  // reel
-  var reel = document.querySelector('.stage-x');
-  if (reel) {
-    var slides = reel.querySelectorAll('.slide'), caps = reel.querySelectorAll('.now a'), bars = reel.querySelectorAll('.bars button');
-    if (slides.length > 1) {
-      var r = rotate(reel, [slides, caps, bars], 6500);
-      for (var b = 0; b < bars.length; b++) (function (j) { bars[j].addEventListener('click', function () { r.choose(j); }); })(b);
-      r.watch();
+  // opening frames cross-fade slowly; the credit under them changes with each frame
+  var op = document.querySelector('.opening');
+  if (op) {
+    var fr = op.querySelectorAll('.frame'), cr = op.querySelectorAll('.credits span');
+    if (fr.length > 1 && !reduce) {
+      var groups = [fr, cr];
+      var rr = rotate(op, groups, 7000);
+      rr.start();
+      document.addEventListener('visibilitychange', function () { if (document.hidden) rr.stop(); else rr.start(); });
     }
   }
 
-  // services stage
-  var stage = document.querySelector('.stage');
-  if (stage) {
-    var tabs = stage.querySelectorAll('.tab'), scenes = stage.querySelectorAll('.scene');
-    var st = rotate(stage, [tabs, scenes], 7000);
-    for (var t = 0; t < tabs.length; t++) (function (j) {
-      tabs[j].addEventListener('click', function () { st.choose(j); });
-    })(t);
-    st.watch();
+  // verses: each line comes up as it reaches the middle of the screen
+  var lines = document.querySelectorAll('.verse blockquote span');
+  if (lines.length) {
+    if (reduce || !('IntersectionObserver' in window)) { for (var l = 0; l < lines.length; l++) lines[l].classList.add('lit'); }
+    else {
+      var vo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); vo.unobserve(e.target); } });
+      }, { rootMargin: '-38% 0px -38% 0px' });
+      for (var l2 = 0; l2 < lines.length; l2++) vo.observe(lines[l2]);
+    }
   }
 
-  // running timecode, 24 frames a second
-  var tcs = document.querySelectorAll('[data-timecode]');
-  if (tcs.length && !reduce) {
-    var t0 = Date.now();
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    setInterval(function () {
-      var f = Math.floor((Date.now() - t0) / (1000 / 24));
-      var s = Math.floor(f / 24), txt = '00:' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ':' + pad(f % 24);
-      for (var i = 0; i < tcs.length; i++) tcs[i].textContent = txt;
-    }, 84);
+  // header over the opening picture turns solid once the picture is behind us
+  var headEl = document.querySelector('.site-head');
+  if (op && headEl) {
+    var solid = function () { headEl.classList.toggle('solid', window.scrollY > op.offsetHeight - 90); };
+    window.addEventListener('scroll', solid, { passive: true }); solid();
   }
+
+  // small screens: the menu opens over the page
+  var mb = document.querySelector('.menu-btn');
+  if (mb) mb.addEventListener('click', function () {
+    var open = !root.classList.contains('menu-open');
+    root.classList.toggle('menu-open', open);
+    mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mb.textContent = open ? 'Close' : 'Menu';
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) mb.click(); });
 
   // hairline under the header once the page has moved
   var onScroll = function () { root.classList.toggle('scrolled', window.scrollY > 8); };
@@ -157,7 +164,7 @@
 
   // blocks ease up into place as they enter the screen
   if (!reduce && 'IntersectionObserver' in window) {
-    var secs = document.querySelectorAll('.tile, .svc-row, .side, .founder, .case, .mini-item, .pair, .card, .roll-row, .prose > section, .side, .stage, .feature, .bio, .player, .poster');
+    var secs = document.querySelectorAll('.panel, .side, .founder, .mini-item, .roll-row, .prose > section, .feature, .bio, .player, .poster, .do li, .strip-x a, .song, .fig, .tall-figs, .say p');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -6% 0px' });
