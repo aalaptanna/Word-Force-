@@ -1040,3 +1040,5 @@ header .brand{font-family:"Clash Grotesk","Switzer",Arial,sans-serif!important;f
 /* home cards follow the 16:9 images, so nothing is cropped */
 .kcard .ph,.kcard.big .ph{aspect-ratio:16/9}
 @media (max-width:860px){.kcard.big .ph{aspect-ratio:16/9}}
+.k-founder{padding-top:clamp(90px,13vh,160px)}
+@media (max-width:640px){.k-h2{flex-wrap:wrap;justify-content:flex-start;row-gap:12px}.k-h2>h2{flex-basis:100%}}
