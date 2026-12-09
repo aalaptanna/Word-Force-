@@ -1,0 +1,1 @@
+try{var r=document.documentElement;r.classList.add('js');var v=sessionStorage.getItem('wf-veil');if(v){r.classList.add('arriving');r.setAttribute('data-arrive',v)}var t=localStorage.getItem('wf-theme');if(t==='dark'||t==='light')r.setAttribute('data-theme',t)}catch(e){document.documentElement.classList.add('js')}
