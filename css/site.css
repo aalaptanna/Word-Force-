@@ -1037,3 +1037,6 @@ header .brand{font-family:"Clash Grotesk","Switzer",Arial,sans-serif!important;f
 .cta-r .cta-mail{font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;background-size:100% 1px}
 .cta-r p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 @media (max-width:760px){.cta-in{grid-template-columns:1fr;align-items:start}}
+/* home cards follow the 16:9 images, so nothing is cropped */
+.kcard .ph,.kcard.big .ph{aspect-ratio:16/9}
+@media (max-width:860px){.kcard.big .ph{aspect-ratio:16/9}}
